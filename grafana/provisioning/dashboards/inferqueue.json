@@ -1,0 +1,37 @@
+{
+  "title": "InferQueue Dashboard",
+  "panels": [
+    {
+      "title": "Jobs Submitted",
+      "type": "stat",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "inferqueue_jobs_submitted_total" }]
+    },
+    {
+      "title": "Jobs Completed",
+      "type": "stat",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "inferqueue_jobs_completed_total" }]
+    },
+    {
+      "title": "Jobs Failed",
+      "type": "stat",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "inferqueue_jobs_failed_total" }]
+    },
+    {
+      "title": "Queue Depth",
+      "type": "graph",
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "targets": [{ "expr": "inferqueue_queue_depth" }]
+    },
+    {
+      "title": "Avg Processing Time",
+      "type": "graph",
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "targets": [{ "expr": "rate(inferqueue_job_processing_seconds_sum[1m]) / rate(inferqueue_job_processing_seconds_count[1m])" }]
+    }
+  ],
+  "schemaVersion": 16,
+  "version": 1
+}
